@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "ui"
 
@@ -33,8 +34,8 @@ Item {
   property bool hasCursor: false
   // The panel's PointerMoveGate, so hover selection ignores synthetic motion.
   property QtObject gate: null
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property string fontFamily: Style.font.family
 
   signal edited(var value)
@@ -132,7 +133,7 @@ Item {
         visible: root.isColor && root.modified
         anchors.verticalCenter: parent.verticalCenter
         radius: height / 2
-        color: Style.selectedFillFor(Color.urgent, Color.urgent)
+        color: Style.selectedFillFor(Commons.Color.urgent, Commons.Color.urgent)
         width: pinLabel.implicitWidth + Style.spacing.md
         height: pinLabel.implicitHeight + Style.spacing.xs
 
@@ -140,7 +141,7 @@ Item {
           id: pinLabel
           anchors.centerIn: parent
           text: "won't change with the theme"
-          color: Color.urgent
+          color: Commons.Color.urgent
           font.family: root.fontFamily
           font.pixelSize: Style.font.caption
         }

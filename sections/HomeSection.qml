@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../ui"
 import "../LookSchema.js" as LookSchema
@@ -708,7 +709,7 @@ Item {
               text: home.app.confirmResetAll ? "Reset everything?" : "Reset all"
               bordered: true
               danger: home.app.confirmResetAll
-              foreground: home.app.confirmResetAll ? Color.urgent : home.app.foreground
+              foreground: home.app.confirmResetAll ? Commons.Color.urgent : home.app.foreground
               accent: home.app.accent
               fontFamily: home.app.fontFamily
               onClicked: home.app.pressResetAll()

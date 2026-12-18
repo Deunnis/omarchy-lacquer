@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "LookSchema.js" as LookSchema
 import "AnimSchema.js" as AnimSchema
@@ -385,13 +386,13 @@ Item {
   property bool confirmShuffleMove: false
   property bool confirmGenerate: false
 
-  property color background: Color.menu.background
+  property color background: Commons.Color.menu.background
 
-  property color foreground: Color.menu.text
+  property color foreground: Commons.Color.menu.text
 
-  property color accent: Color.accent
+  property color accent: Commons.Color.accent
 
-  property color scrim: Color.menu.scrim
+  property color scrim: Commons.Color.menu.scrim
 
   // Words in Lacquer's sans, numbers and keys in the theme's mono.
   property string monoFamily: Style.font.menuFamily
@@ -1254,7 +1255,7 @@ Item {
       // As round as the cards inside it: no square window around the goo.
       radius: root.design.cardRadius + 6
       color: root.background
-      borderSpec: Border.surfaceSpec("menu", "border", Color.menu.border, Math.max(1, Style.space(2)))
+      borderSpec: Border.surfaceSpec("menu", "border", Commons.Color.menu.border, Math.max(1, Style.space(2)))
       padding: Style.spacing.panelPadding
 
       MouseArea { anchors.fill: parent; onClicked: {} }
@@ -2016,7 +2017,7 @@ Item {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             text: root.footerMessage !== "" ? root.footerMessage : (root.showHints ? root.keyHints : "")
-            color: root.errorText !== "" ? Color.urgent : Qt.darker(root.foreground, 1.6)
+            color: root.errorText !== "" ? Commons.Color.urgent : Qt.darker(root.foreground, 1.6)
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
             elide: Text.ElideRight
