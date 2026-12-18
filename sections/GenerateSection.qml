@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../ui"
 import "../Contrast.js" as Contrast
@@ -135,7 +136,7 @@ Item {
             text: section.store.extracting ? "Reading the palette…"
               : section.store.paletteError !== "" ? section.store.paletteError
               : section.store.palette.length + " colours"
-            color: section.store.paletteError !== "" ? Color.urgent : Qt.darker(section.app.foreground, 1.6)
+            color: section.store.paletteError !== "" ? Commons.Color.urgent : Qt.darker(section.app.foreground, 1.6)
             font.family: section.app.fontFamily
             font.pixelSize: Style.font.caption
           }
@@ -167,7 +168,7 @@ Item {
               text: !r ? "" : "Text on the background: " + r.main.toFixed(1) + " to 1 — " + r.word
                 + (r.weak > 0 ? "  ·  " + r.weak + " of the six colours " + (r.weak === 1 ? "is" : "are") + " hard to read on it" : "")
               color: !r ? "transparent"
-                : (r.main < 4.5 || r.weak > 2) ? Color.urgent
+                : (r.main < 4.5 || r.weak > 2) ? Commons.Color.urgent
                 : r.main < 7 ? Qt.darker(section.app.foreground, 1.3)
                 : Qt.darker(section.app.foreground, 1.6)
               font.family: section.app.fontFamily
@@ -284,7 +285,7 @@ Item {
         width: parent.width
         height: generateRow.implicitHeight + Style.spacing.xxl
         radius: (app.design.cardRadius * 0.75)
-        color: section.app.confirmGenerate ? Style.selectedFillFor(Color.urgent, Color.urgent) : "transparent"
+        color: section.app.confirmGenerate ? Style.selectedFillFor(Commons.Color.urgent, Commons.Color.urgent) : "transparent"
         borderSpec: Border.controlSpec("normal", section.app.foreground, section.app.accent)
 
         Row {

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // A cubic bezier with both endpoints pinned at (0,0) and (1,1), which is what
@@ -17,8 +18,8 @@ Item {
   id: root
 
   property var points: [0.25, 0.1, 0.25, 1]
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property string fontFamily: Style.font.family
   // Duration of the leaf being edited, in deciseconds.
   property real previewSpeed: 3
@@ -92,7 +93,7 @@ Item {
             function onPointsChanged() { canvas.requestPaint() }
           }
           Connections {
-            target: Color
+            target: Commons.Color
             function onAccentChanged() { canvas.requestPaint() }
             function onForegroundChanged() { canvas.requestPaint() }
           }

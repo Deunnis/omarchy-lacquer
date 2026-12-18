@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "ui"
 
@@ -45,8 +46,8 @@ Item {
   property bool hasCursor: false
   // The panel's PointerMoveGate, so hover selection ignores synthetic motion.
   property QtObject gate: null
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property string fontFamily: Style.font.family
 
   signal edited(var value)
